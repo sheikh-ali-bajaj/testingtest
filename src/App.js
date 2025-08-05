@@ -2,7 +2,7 @@ import React from 'react';
 import StudentDashboard from './components/Dashboard';
 
 function App() {
-  return <StudentDashboard />;
+  return <dir> <h> Helllo</h></dir>;
 }
 
 export default App;
