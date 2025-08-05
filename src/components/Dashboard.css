@@ -1,0 +1,219 @@
+:root {
+  --bg-light: #f0f2f5;
+  --bg-dark: #1e1e1e;
+  --card-bg: #ffffff;
+  --primary: #4e73df;
+  --accent: #224abe;
+  --text-dark: #2b2b2b;
+  --soft-shadow: 4px 4px 15px rgba(0, 0, 0, 0.05);
+  --soft-highlight: -4px -4px 15px rgba(255, 255, 255, 0.7);
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-layout {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  flex: 0 0 240px;
+  background-color: var(--card-bg);
+  box-shadow: var(--soft-shadow), var(--soft-highlight);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.sidebar img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.sidebar h5, .sidebar p {
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar nav {
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: var(--text-dark);
+  text-decoration: none;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  transition: background 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.header button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.header button:hover {
+  background: var(--accent);
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-card {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--soft-shadow), var(--soft-highlight);
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+}
+
+.info-card .icon {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.courses-section .course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.course-card {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: var(--soft-shadow), var(--soft-highlight);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+}
+
+.course-card header {
+  background: var(--primary);
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.course-card header .title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.course-card header .badge {
+  padding: 0.25em 0.5em;
+  border-radius: 0.75em;
+  font-size: 0.75rem;
+  color: white;
+}
+
+.course-card .content {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.course-card .btn-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.course-card button {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.course-card button:hover {
+  opacity: 0.9;
+}
+
+.course-card .btn-details {
+  background: #e7e9f0;
+}
+
+.course-card .btn-feedback {
+  background: var(--warning-color);
+  color: white;
+}
+
+.course-card .btn-feedback.submitted {
+  background: var(--primary);
+}
+
+@media(max-width: 768px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    flex: none;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 1rem;
+  }
+  .main-content {
+    padding: 1rem;
+  }
+}
